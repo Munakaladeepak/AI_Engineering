@@ -1,0 +1,14 @@
+# Local environment secrets
+.env
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Editor & temporary files
+.vscode/
+tempCodeRunnerFile.py
+huggingface-cli

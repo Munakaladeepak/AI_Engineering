@@ -1,0 +1,6 @@
+
+API wrappers are software that call an API and parse its responses.
+
+Standardization means providing a consistent interface to models.
+
+The initial plan is to use the OpenAI wrapper and LangChain.
