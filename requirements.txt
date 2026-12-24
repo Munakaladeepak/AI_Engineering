@@ -1,0 +1,19 @@
+ # LLM API
+openai
+tiktoken
+
+# Models, tokenizers and embeddings
+torch
+transformers
+sentence-transformers
+
+# Vector database
+chromadb
+
+# Document loading and chunking
+pypdf
+langchain-text-splitters
+
+# Utilities
+numpy
+python-dotenv

@@ -62,3 +62,12 @@ For each future update, append a dated heading and record the work completed, fi
 - Validation:
 - Next:
 ```
+
+### 2026-12-24 - Embedding search and PDF ingestion setup
+
+- Updated `embedding.py` to use `sentence-transformers` semantic search and return the top two matches for a query.
+- Added the first PDF ingestion prototype in `rag.py`. It extracts text page by page with `pypdf` and stores the source path and one-based page number in LangChain document metadata.
+- Added `langchain` and `pypdf` to the Pipenv manifest and refreshed `Pipfile.lock`. Added `requirements.txt` for the broader experiment dependencies, `.python-version` for Python 3.14, and an initial `uv` project scaffold under `pyproject.toml` and `src/ai_engineering/`.
+- Updated the README with the current RAG behavior, setup details, and scaffold limitations.
+- Validation: reviewed the changed source, manifests, and documentation. Could not run the PDF script because `pypdf` is not installed in the current environment; no tests were run.
+- Follow-up: implement text chunking, embeddings, vector storage, and retrieval. Reconcile dependency lists and complete the package entry point before treating the scaffold as installable.
