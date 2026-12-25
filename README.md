@@ -61,10 +61,22 @@ Managed via `Pipfile` (Python `3.14`):
 - Some features in `chat_bot.py` (such as `bot.report()` and local tokenizer counting) are commented out while experimenting.
 - `embedding.py` and `sentiment_analysis.py` use hardcoded sample inputs for quick testing.
 
-## RAG prototype and current setup
+## PDF question answering prototype
 
-- `rag.py` is an initial PDF ingestion experiment. It extracts text from each page with `pypdf` and wraps each page in a LangChain `Document` with the source path and one-based page number in its metadata.
-- Running `python rag.py` currently reads `symptoms.pdf` from the repository root and prints the first page document. The script does not yet chunk, embed, index, retrieve, or generate answers.
-- `requirements.txt` lists the packages for the current experiments, including ChromaDB and LangChain text splitters for planned retrieval work. `Pipfile` and `Pipfile.lock` were also updated with `langchain` and `pypdf`.
-- `.python-version` selects Python 3.14. `pyproject.toml` and `src/ai_engineering/` are the initial `uv` package scaffold; the package entry point is still a placeholder and its project dependency list is not yet populated.
-- To install the listed experiment dependencies with pip, run `python -m pip install -r requirements.txt`. The PDF used by `rag.py` must be present at the expected path.
+`rag.py` implements a local retrieval-augmented generation (RAG) workflow over `symptoms.pdf`:
+
+1. Extracts page text with `pypdf`, retaining the source path and one-based page number as metadata.
+2. Splits each page into overlapping text chunks with LangChain's recursive character splitter.
+3. Embeds chunks with `sentence-transformers/all-MiniLM-L6-v2` and stores them in a persistent Chroma collection at `./chroma` using cosine distance.
+4. Retrieves the three closest chunks for each terminal query and sends them as context to Groq's OpenAI-compatible API (`openai/gpt-oss-20b`). The prompt asks for source-grounded answers with source citations and a fixed response when the documents do not contain enough information.
+
+Run it from the repository root:
+
+```bash
+pipenv install
+pipenv run python rag.py
+```
+
+Set `GROQ_API_KEY` in a local `.env` file before asking questions. Enter `q` to quit. On the first run, the embedding model is downloaded and the PDF chunks are added to the persistent Chroma store. The store is local generated data and can be removed to rebuild the index. The script expects `symptoms.pdf` in the repository root.
+
+`requirements.txt` also supports a pip install with `python -m pip install -r requirements.txt`. `.python-version` selects Python 3.14. `pyproject.toml` and `src/ai_engineering/` remain an initial `uv` package scaffold; its project dependency list and package entry point are not yet implemented.

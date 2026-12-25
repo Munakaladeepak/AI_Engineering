@@ -9,6 +9,9 @@ sentence-transformers
 
 # Vector database
 chromadb
+langchain-chroma
+langchain-huggingface
+langchain
 
 # Document loading and chunking
 pypdf
