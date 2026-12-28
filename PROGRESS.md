@@ -71,3 +71,11 @@ For each future update, append a dated heading and record the work completed, fi
 - Updated the README with the current RAG behavior, setup details, and scaffold limitations.
 - Validation: reviewed the changed source, manifests, and documentation. Could not run the PDF script because `pypdf` is not installed in the current environment; no tests were run.
 - Follow-up: implement text chunking, embeddings, vector storage, and retrieval. Reconcile dependency lists and complete the package entry point before treating the scaffold as installable.
+
+### 2026-12-28 - Tool-using agent and prompt template prototypes
+
+- Added `agent.py`, a terminal agent prototype using Groq's `openai/gpt-oss-20b` model with LangChain's agent API, a sample weather tool, and Tavily search.
+- Added `prompt_template.py`, a small `PromptTemplate` example that formats a customer-service response with a user name and brand name.
+- Added `langchain-groq`, `langchain-tavily`, and `tavily` to the Pipenv manifest and refreshed `Pipfile.lock`.
+- Validation: reviewed the source and dependency changes. Did not run the interactive agent or tests; both prototypes need provider credentials, and the weather tool currently returns fixed sample data.
+- Follow-up: replace the sample weather result with a real data source if needed, and add configuration and usage notes for the agent prototypes.

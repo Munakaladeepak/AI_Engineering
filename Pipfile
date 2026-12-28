@@ -15,6 +15,9 @@ pypdf = "*"
 langchain-text-splitters = "*"
 langchain-huggingface = "*"
 langchain-chroma = "*"
+langchain-groq = "*"
+tavily = "*"
+langchain-tavily = "*"
 
 [dev-packages]
 
