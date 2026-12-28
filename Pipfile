@@ -18,6 +18,7 @@ langchain-chroma = "*"
 langchain-groq = "*"
 tavily = "*"
 langchain-tavily = "*"
+pydantic = "*"
 
 [dev-packages]
 
