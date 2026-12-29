@@ -1,56 +1,43 @@
-import os
 import dotenv
 from langchain_groq import ChatGroq
-from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from pydantic import BaseModel, Field
+
 dotenv.load_dotenv()
 
 
 class User(BaseModel):
-    name: str = Field(description='The name of the user')
-    age: int = Field(description="The age of the User")
+    name: str = Field(description='The person’s name')
+    age: int | None = Field(description='Age in years, if stated')
     companies: list[str] = Field(
-        description="The companies associated of the user")
-    networth: str = Field(description='The networth of the user')
+        description='Companies associated with the person, if stated'
+    )
+    networth: str | None = Field(description='Net worth, if stated')
 
 
 class Agent:
     def __init__(self):
         self.llm = ChatGroq(
-            model="openai/gpt-oss-20b",
-            temperature=0.5,
+            model='openai/gpt-oss-20b',
+            temperature=0.1,
         )
+        self.structure_llm = self.llm.with_structured_output(
+            User, method='json_schema'
+        )
+
+    def extract_user(self, text: str) -> User:
+        return self.structure_llm.invoke(text)
 
     def chat(self):
-        history = [
-            HumanMessage('I am tired'),
-            AIMessage('>>> Ich Bin mide <<<'),
-            HumanMessage('I hate you'),
-            AIMessage('>>> Ich hasse dich <<<'),
-
-        ]
-
-        prompt = ChatPromptTemplate.from_messages([
-            ('system', 'you are a translator from the {origin} to {to}'),
-            ('use the conversation history to properlyanswer the answer in structed format as the previous conversation'),
-            MessagesPlaceholder(variable_name='conversation_history'),
-            ('human', '{input}')
-        ])
-
-        chain = prompt | self.llm
-        response = chain.invoke(
-            {'origin': 'English',
-             'to': 'German',
-             'conversation_history': history,
-             'input': "I love you"}
+        text = (
+            'Ada Lovelace (1815–1852) was an English mathematician. '
+            'She is known for her work on Charles Babbage’s Analytical Engine. '
+            'No companies or net worth are specified.'
         )
-        print(response.content)
+        print(self.extract_user(text))
 
 
 def main():
-    agent = Agent()
-    agent.chat()
+    Agent().chat()
 
 
 if __name__ == '__main__':
