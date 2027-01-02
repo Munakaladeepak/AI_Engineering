@@ -41,7 +41,6 @@ state = graph.invoke({
     'topic': 'programming',
     'content': None,
     'score': None
-
 })
 
 print(state)

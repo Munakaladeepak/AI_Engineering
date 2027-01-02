@@ -225,11 +225,11 @@
         },
         "anyio": {
             "hashes": [
-                "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb",
-                "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+                "sha256:211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765",
+                "sha256:2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
             ],
-            "markers": "python_version >= '3.10'",
-            "version": "==4.16.0"
+            "markers": "python_version >= '3.11'",
+            "version": "==4.17.0"
         },
         "attrs": {
             "hashes": [
@@ -1334,11 +1334,11 @@
         },
         "langsmith": {
             "hashes": [
-                "sha256:6e93c726b8abeb7155afbbdd48bfe78aec750ebf1eadf824d7ac5e9a14ed33c3",
-                "sha256:d4cb24d7eaccd1f00d99a660c88fe96764761b04299c9e8c93c643e4bb945776"
+                "sha256:98c427c2a51b4b1e8b68204e8d998640190e67283b7552d4d64956ee9585d73b",
+                "sha256:a8cd897dc698e429f8fa0b3d753763e653e472d02fe6c7189ff785b9b3c87e5e"
             ],
             "markers": "python_version >= '3.11'",
-            "version": "==0.18.4"
+            "version": "==0.18.5"
         },
         "markdown-it-py": {
             "hashes": [

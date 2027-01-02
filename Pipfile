@@ -15,12 +15,12 @@ pypdf = "*"
 langchain-text-splitters = "*"
 langchain-huggingface = "*"
 langchain-chroma = "*"
-langchain-groq = "*"
 tavily = "*"
 langchain-tavily = "*"
 pydantic = "*"
 langgraph-checkpoint-postgres = "*"
 psycopg = {extras = ["binary"], version = "*"}
+langchain-groq = "*"
 
 [dev-packages]
 
